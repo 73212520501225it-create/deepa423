@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepa | My Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fc;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background: #171738;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav h2 {
+            color: white;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffb703;
+        }
+
+        /* Home */
+        .home {
+            min-height: 500px;
+            background: linear-gradient(120deg, #171738, #5555a0);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .home h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .home p {
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background: #ffb703;
+            color: #171738;
+            padding: 13px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Common Sections */
+        section {
+            padding: 65px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #171738;
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+
+        /* About */
+        .about {
+            background: white;
+            text-align: center;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        /* Education */
+        .education {
+            background: #f4f6fc;
+        }
+
+        .education-card {
+            background: white;
+            padding: 25px;
+            margin: 15px auto;
+            max-width: 700px;
+            border-left: 5px solid #5555a0;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px #ddd;
+        }
+
+        /* Skills */
+        .skills {
+            background: white;
+        }
+
+        .skill {
+            max-width: 700px;
+            margin: 20px auto;
+        }
+
+        .skill p {
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .progress {
+            background: #ddd;
+            height: 14px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress span {
+            display: block;
+            height: 100%;
+            background: #5555a0;
+        }
+
+        /* Projects */
+        .projects {
+            background: #f4f6fc;
+        }
+
+        .project-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .project-card h3 {
+            color: #5555a0;
+            margin-bottom: 15px;
+        }
+
+        /* Achievements */
+        .achievements {
+            background: white;
+            text-align: center;
+        }
+
+        .achievements ul {
+            list-style: none;
+            line-height: 2.5;
+        }
+
+        /* Hobbies */
+        .hobbies {
+            background: #f4f6fc;
+            text-align: center;
+        }
+
+        .hobby-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .hobby {
+            background: #5555a0;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+        }
+
+        /* Contact */
+        .contact {
+            background: white;
+        }
+
+        form {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        button {
+            background: #171738;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #5555a0;
+        }
+
+        #message {
+            margin-top: 15px;
+            color: green;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background: #171738;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* Mobile Responsive */
+        @media(max-width: 700px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            .home h1 {
+                font-size: 34px;
+            }
+
+            section {
+                padding: 45px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <h2>Deepa Portfolio</h2>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home Section -->
+    <section class="home" id="home">
+        <h1>Hello, I'm Deepa!</h1>
+
+        <p>A Student | Programmer | Future Developer</p>
+
+        <p>Welcome to my personal portfolio website.</p>
+
+        <a href="#about" class="btn">Explore My Portfolio</a>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">About Me</h2>
+
+        <p>
+            Hello! My name is Deepa. I am a student who is
+            interested in technology and programming.
+            I enjoy learning new skills and developing
+            creative websites.
+
+            My goal is to become a successful software
+            developer. I always try to improve my knowledge
+            and learn something new every day.
+        </p>
+    </section>
+
+    <!-- Education Section -->
+    <section class="education" id="education">
+        <h2 class="section-title">My Education</h2>
+
+        <div class="education-card">
+            <h3>College Education</h3>
+            <p>Course: Your Degree Name</p>
+            <p>College: Your College Name</p>
+            <p>Year: 2026 - Present</p>
+        </div>
+
+        <div class="education-card">
+            <h3>Higher Secondary Education</h3>
+            <p>School: Your School Name</p>
+            <p>Year: Enter Your Year</p>
+        </div>
+
+        <div class="education-card">
+            <h3>SSLC Education</h3>
+            <p>School: Your School Name</p>
+            <p>Year: Enter Your Year</p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <h2 class="section-title">My Skills</h2>
+
+        <div class="skill">
+            <p>HTML</p>
+            <div class="progress">
+                <span style="width: 90%"></span>
+            </div>
+        </div>
+
+        <div class="skill">
+            <p>CSS</p>
+            <div class="progress">
+                <span style="width: 80%"></span>
+            </div>
+        </div>
+
+        <div class="skill">
+            <p>Java</p>
+            <div class="progress">
+                <span style="width: 70%"></span>
+            </div>
+        </div>
+
+        <div class="skill">
+            <p>Python</p>
+            <div class="progress">
+                <span style="width: 65%"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <h2 class="section-title">My Projects</h2>
+
+        <div class="project-container">
+
+            <div class="project-card">
+                <h3>Portfolio Website</h3>
+                <p>
+                    A personal website created using
+                    HTML and CSS to display my profile.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <h3>Student Registration Form</h3>
+                <p>
+                    A registration form designed using
+                    HTML, CSS and JavaScript.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <h3>Calculator</h3>
+                <p>
+                    A simple calculator application
+                    created using programming.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <h3>Java Programs</h3>
+                <p>
+                    Beginner-level Java programs
+                    to improve coding skills.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="achievements" id="achievements">
+        <h2 class="section-title">My Achievements</h2>
+
+        <ul>
+            <li>Completed beginner programming exercises.</li>
+            <li>Created my first portfolio website.</li>
+            <li>Practiced Java and Python programs.</li>
+            <li>Improved my web development knowledge.</li>
+        </ul>
+    </section>
+
+    <!-- Hobbies Section -->
+    <section class="hobbies" id="hobbies">
+        <h2 class="section-title">My Hobbies</h2>
+
+        <div class="hobby-list">
+            <div class="hobby">Reading Books</div>
+            <div class="hobby">Listening to Music</div>
+            <div class="hobby">Learning Coding</div>
+            <div class="hobby">Drawing</div>
+            <div class="hobby">Exploring Technology</div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contact Me</h2>
+
+        <form id="contactForm">
+
+            <input type="text"
+                   id="name"
+                   placeholder="Enter Your Name"
+                   required>
+
+            <input type="email"
+                   id="email"
+                   placeholder="Enter Your Email"
+                   required>
+
+            <input type="text"
+                   id="subject"
+                   placeholder="Enter Subject"
+                   required>
+
+            <textarea id="messageBox"
+                      placeholder="Write Your Message"
+                      required></textarea>
+
+            <button type="submit">Send Message</button>
+
+            <p id="message"></p>
+
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3>Deepa's Portfolio</h3>
+        <p>Thank you for visiting my website!</p>
+        <p>© 2026 Deepa. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.getElementById("contactForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+
+            document.getElementById("message").innerHTML =
+                "Thank you, " + name +
+                "! Your message has been received.";
+
+            document.getElementById("contactForm").reset();
+        });
+    </script>
+
+</body>
+</html>
